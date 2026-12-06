@@ -1,0 +1,6 @@
+{
+  "name": "Professor Douglas — Escola de Música",
+  "description": "Escola de música em Itapevi com aulas presenciais e online de violão, teclado, bateria, guitarra, cavaquinho, ukulele, viola caipira, gaita diatônica, violino e contrabaixo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
