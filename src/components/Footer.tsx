@@ -1,6 +1,7 @@
 import {SCHOOL_INFO, buildGoogleMapsDirectionsUrl, buildWhatsAppUrl} from '../config/siteConfig';
 import {INSTRUMENTS} from '../data/instruments';
 import {Link} from '../lib/router';
+import {SchoolLogo} from './SchoolLogo';
 
 export function Footer() {
   const whatsappUrl = buildWhatsAppUrl(
@@ -13,8 +14,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Identidade Institucional */}
           <div className="lg:col-span-4">
-            <Link to="/" className="font-display text-xl font-semibold tracking-tight text-white">
-              {SCHOOL_INFO.name}
+            <Link to="/" className="inline-flex transition-opacity hover:opacity-90">
+              <SchoolLogo variant="dark" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               Ensino musical prático e personalizado com {SCHOOL_INFO.experienceYearsText.toLowerCase()}.

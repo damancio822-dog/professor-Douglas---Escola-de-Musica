@@ -57,7 +57,7 @@ export function HomePage({quotaExceeded}: {quotaExceeded: boolean}) {
       <HeroSheetMusicBanner heroWhatsApp={heroWhatsApp} />
 
       {/* Faixa institucional de fatos reais (4 colunas abaixo do banner) */}
-      <section className="bg-white">
+      <section className="border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 divide-y divide-slate-200 sm:grid-cols-2 sm:divide-y-0 sm:divide-x lg:grid-cols-4">
             <div className="py-5 sm:px-5 first:sm:pl-0">

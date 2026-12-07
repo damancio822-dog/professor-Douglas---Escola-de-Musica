@@ -130,6 +130,10 @@ async function startServer() {
   app.disable('x-powered-by');
   app.use(compression());
 
+  app.get('/health', (_req, res) => {
+    res.status(200).type('text/plain').send('ok');
+  });
+
   // Robots.txt para indexação e associação com Search Console
   app.get('/robots.txt', (req, res) => {
     const baseUrl = resolveBaseUrl(req);

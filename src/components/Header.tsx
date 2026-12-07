@@ -1,16 +1,18 @@
 import {useEffect, useState} from 'react';
-import {Menu, X} from 'lucide-react';
-import {SCHOOL_INFO, buildWhatsAppUrl} from '../config/siteConfig';
+import {Menu, MessageCircle, X} from 'lucide-react';
+import {buildWhatsAppUrl} from '../config/siteConfig';
 import {Link, useRouter} from '../lib/router';
+import {SchoolLogo} from './SchoolLogo';
 
-const NAV_ITEMS = [
-  {label: 'Início', path: '/'},
+const DESKTOP_NAV_ITEMS = [
   {label: 'Instrumentos', path: '/instrumentos'},
   {label: 'Metodologia', path: '/metodologia'},
   {label: 'Modalidades', path: '/modalidades'},
   {label: 'Sobre', path: '/sobre'},
   {label: 'Contato', path: '/contato'},
 ];
+
+const MOBILE_NAV_ITEMS = [{label: 'Início', path: '/'}, ...DESKTOP_NAV_ITEMS];
 
 export function Header() {
   const {pathname} = useRouter();
@@ -25,41 +27,31 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:h-[72px] lg:px-8">
-        {/* Zona 1: Marca única em uma linha */}
-        <Link
-          to="/"
-          className="font-display text-lg font-semibold tracking-tight text-[#0A192F] whitespace-nowrap shrink-0 sm:text-xl"
-        >
-          {SCHOOL_INFO.shortName}
+    <header className="sticky top-0 z-40 border-b border-slate-200/90 bg-white/95 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6 lg:h-[76px] lg:px-8">
+        {/* Zona 1: Logotipo oficial em linha única */}
+        <Link to="/" className="transition-opacity hover:opacity-85 whitespace-nowrap shrink-0">
+          <SchoolLogo variant="light" />
         </Link>
 
         {/* Zona 2: Navegação limpa em linha única */}
-        <nav
-          aria-label="Navegação principal"
-          className="hidden items-center gap-6 lg:flex"
-        >
-          {NAV_ITEMS.map((item) => {
+        <nav aria-label="Navegação principal" className="hidden items-center gap-7 lg:flex">
+          {DESKTOP_NAV_ITEMS.map((item) => {
             const isActive =
-              item.path === '/'
-                ? pathname === '/'
-                : pathname === item.path ||
-                  (item.path === '/instrumentos' && pathname.startsWith('/aula-de-'));
+              pathname === item.path ||
+              (item.path === '/instrumentos' && pathname.startsWith('/aula-de-'));
             return (
               <Link
                 key={item.path}
                 to={item.path}
-                className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-                  isActive
-                    ? 'text-[#0A192F]'
-                    : 'text-[#475569] hover:text-[#0A192F]'
+                className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  isActive ? 'text-[#0A192F]' : 'text-[#475569] hover:text-[#0A192F]'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-0.5 h-[1.5px] bg-[#0A192F] transition-transform duration-200 origin-left ${
+                  className={`absolute inset-x-0 bottom-0 h-[1.5px] origin-left bg-[#B8863B] transition-transform duration-200 ${
                     isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
@@ -74,9 +66,10 @@ export function Header() {
             href={ctaUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden rounded-md bg-[#0A192F] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#112647] whitespace-nowrap shrink-0 sm:inline-flex"
+            className="hidden min-h-[42px] items-center gap-2 rounded-md bg-[#0A192F] px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#13294B] whitespace-nowrap shrink-0 sm:inline-flex"
           >
-            Quero aprender música
+            <MessageCircle className="h-4 w-4 text-[#DDB163]" aria-hidden="true" />
+            <span>Quero aprender música</span>
           </a>
 
           <button
@@ -99,8 +92,12 @@ export function Header() {
           className="border-t border-slate-200 bg-white px-4 pb-6 pt-4 lg:hidden"
         >
           <nav aria-label="Navegação mobile" className="flex flex-col space-y-1">
-            {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.path;
+            {MOBILE_NAV_ITEMS.map((item) => {
+              const isActive =
+                item.path === '/'
+                  ? pathname === '/'
+                  : pathname === item.path ||
+                    (item.path === '/instrumentos' && pathname.startsWith('/aula-de-'));
               return (
                 <Link
                   key={item.path}
@@ -130,9 +127,10 @@ export function Header() {
               href={ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#0A192F] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#112647]"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[#0A192F] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#13294B]"
             >
-              Quero aprender música
+              <MessageCircle className="h-4 w-4 text-[#DDB163]" aria-hidden="true" />
+              <span>Quero aprender música</span>
             </a>
           </div>
         </div>
