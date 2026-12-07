@@ -12,14 +12,14 @@ export function HeroSheetMusicBanner({heroWhatsApp}: {heroWhatsApp: string}) {
 
   return (
     <section className="relative overflow-hidden bg-[#183048] text-white">
-      {/* Arte desenhada à mão em tamanho amplo, fluindo do topo até o catálogo no desktop e tablet */}
+      {/* Arte desenhada à mão em tamanho amplo, unida à escrita do topo até o catálogo em todas as telas */}
       {!imgFailed && (
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none hidden sm:block absolute inset-0"
+          className="pointer-events-none select-none absolute inset-0"
         >
           <div className="relative mx-auto h-full max-w-6xl px-4 sm:px-6 lg:px-8">
-            <div className="absolute -inset-y-2 right-0 w-[64%] md:w-[60%] lg:w-[56%] [mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.48)_16%,black_30%,black_94%,transparent_100%)]">
+            <div className="absolute top-0 right-[-6%] h-[420px] w-[96%] max-w-[420px] opacity-70 [mask-image:linear-gradient(90deg,rgba(0,0,0,0.16)_0%,rgba(0,0,0,0.42)_44%,rgba(0,0,0,0.95)_78%,transparent_100%)] sm:top-1 sm:bottom-8 sm:right-0 sm:h-auto sm:w-[62%] sm:max-w-none sm:opacity-100 sm:[mask-image:linear-gradient(90deg,transparent_0%,rgba(0,0,0,0.48)_16%,black_30%,black_94%,transparent_100%)] md:w-[58%] lg:w-[55%]">
               <img
                 src={HERO_HANDDRAWN_ART}
                 alt=""
@@ -30,10 +30,12 @@ export function HeroSheetMusicBanner({heroWhatsApp}: {heroWhatsApp: string}) {
                 className="h-full w-full object-cover object-[97%_center]"
               />
               {/* Dissolve artístico suave nas bordas superior e inferior sobre o catálogo */}
-              <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#183048]/75 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#183048] via-[#183048]/72 to-transparent" />
+              <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#183048]/60 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#183048] via-[#183048]/78 to-transparent sm:h-36 sm:via-[#183048]/75" />
             </div>
           </div>
+          {/* Proteção suave de contraste atrás do texto no celular */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_24%_36%,rgba(24,48,72,0.72),transparent_72%)] sm:hidden" />
         </div>
       )}
 
@@ -76,25 +78,8 @@ export function HeroSheetMusicBanner({heroWhatsApp}: {heroWhatsApp: string}) {
           </div>
         </div>
 
-        {/* Arte ampla integrada no celular descendo até o catálogo */}
-        {!imgFailed && (
-          <div aria-hidden="true" className="pointer-events-none select-none relative mt-2 -mb-3 sm:hidden">
-            <div className="relative mx-auto aspect-[9/10] w-full max-w-[360px] overflow-hidden [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_74%,transparent_100%)]">
-              <img
-                src={HERO_HANDDRAWN_ART}
-                alt=""
-                referrerPolicy="no-referrer"
-                loading="eager"
-                decoding="async"
-                onError={() => setImgFailed(true)}
-                className="h-full w-full object-cover object-[98%_center]"
-              />
-            </div>
-          </div>
-        )}
-
         {/* Índice editorial limpo dos 10 cursos */}
-        <div className="mt-6 border-t border-white/15 pt-5 sm:mt-10 lg:mt-12">
+        <div className="mt-8 border-t border-white/15 pt-5 sm:mt-10 lg:mt-12">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 className="text-xs font-semibold tracking-wide text-slate-200 sm:text-sm">
               Todos os 10 instrumentos ensinados na escola
