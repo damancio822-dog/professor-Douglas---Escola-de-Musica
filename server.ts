@@ -315,6 +315,17 @@ async function startServer() {
   });
 
   if (!isProd) {
+    app.use(
+      '/assets/aistudio',
+      express.static(path.resolve(__dirname, 'public/assets/aistudio'), {
+        setHeaders: (res, filePath) => {
+          if (/\.mpeg$/i.test(filePath)) {
+            res.setHeader('Content-Type', 'audio/mpeg');
+          }
+        },
+      })
+    );
+
     const {createServer: createViteServer} = await import('vite');
     const vite = await createViteServer({
       server: {middlewareMode: true},
@@ -351,9 +362,12 @@ async function startServer() {
       express.static(distDir, {
         index: false,
         setHeaders: (res, filePath) => {
+          if (/\.mpeg$/i.test(filePath)) {
+            res.setHeader('Content-Type', 'audio/mpeg');
+          }
           if (/[/\\]assets[/\\][^/\\]+\.(?:js|css)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-          } else if (/\.(?:jpg|jpeg|png|webp|avif|svg|mp4|woff2)$/i.test(filePath)) {
+          } else if (/\.(?:jpg|jpeg|png|webp|avif|svg|mp4|mp3|mpeg|woff2)$/i.test(filePath)) {
             res.setHeader('Cache-Control', 'public, max-age=604800');
           }
         },
